@@ -1,65 +1,58 @@
 import React from 'react';
+import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
-import Nav from 'react-bootstrap/Nav';
-import Navbar from 'react-bootstrap/Navbar';
+import Stack from 'react-bootstrap/Stack';
+import ProductName from './Name';
+import Price from './Price';
+import Description from './Description';
+import ProductImage from './Image';
+import './App.css';
+
+const firstName = '';
 
 function App() {
   return (
-    <>
-      <div className="App">
-        <Navbar bg="dark" data-bs-theme="dark" expand="lg" className="mb-4">
-          <Container>
-            <Navbar.Brand href="#home">React Bootstrap App</Navbar.Brand>
-            <Navbar.Toggle aria-controls="main-navbar-nav" />
-            <Navbar.Collapse id="main-navbar-nav">
-              <Nav className="ms-auto">
-                <Nav.Link href="#home">Home</Nav.Link>
-                <Nav.Link href="#features">Features</Nav.Link>
-                <Nav.Link href="#contact">Contact</Nav.Link>
-              </Nav>
-            </Navbar.Collapse>
-          </Container>
-        </Navbar>
+    <main className="shop-page">
+      <Container className="py-5">
+        <section className="product-stage mx-auto">
+          <div className="eyebrow">Featured drop</div>
+          <Card className="product-card border-0 overflow-hidden">
+            <div className="product-media">
+              <ProductImage />
+              <Badge bg="light" text="dark" className="floating-badge">
+                Limited Edition
+              </Badge>
+            </div>
 
-        <Container>
-          <h1 className="mb-4 text-center">Welcome to React Bootstrap</h1>
+            <Card.Body className="p-4 p-md-5">
+              <Stack gap={3}>
+                <div>
+                  <ProductName />
+                  <Price />
+                </div>
+                <Description />
+                <Button className="buy-button" size="lg">
+                  Add to cart
+                </Button>
+              </Stack>
+            </Card.Body>
+          </Card>
 
-          <div className="d-flex flex-column flex-md-row gap-4 justify-content-center">
-            <Card style={{ width: '18rem' }}>
-              <Card.Body>
-                <Card.Title>Reusable Components</Card.Title>
-                <Card.Text>
-                  Build interfaces faster with ready-made React Bootstrap components.
-                </Card.Text>
-                <Button variant="primary">Learn More</Button>
-              </Card.Body>
-            </Card>
-
-            <Card style={{ width: '18rem' }}>
-              <Card.Body>
-                <Card.Title>Responsive Layouts</Card.Title>
-                <Card.Text>
-                  Bootstrap utilities help your app look good across screen sizes.
-                </Card.Text>
-                <Button variant="success">View Details</Button>
-              </Card.Body>
-            </Card>
-
-            <Card style={{ width: '18rem' }}>
-              <Card.Body>
-                <Card.Title>React Friendly</Card.Title>
-                <Card.Text>
-                  Import only the components you need and compose them naturally.
-                </Card.Text>
-                <Button variant="warning">Get Started</Button>
-              </Card.Body>
-            </Card>
+          <div className="greeting-panel text-center">
+            <h2>{firstName ? `Hello, ${firstName}!` : 'Hello, there!'}</h2>
+            {firstName && (
+              <img
+                src="https://images.unsplash.com/photo-1499714608240-22fc6ad53fb2?auto=format&fit=crop&w=400&q=80"
+                alt={`${firstName} enjoying a new gadget`}
+                className="greeting-image"
+              />
+            )}
           </div>
-        </Container>
-      </div>
-    </>
+        </section>
+      </Container>
+    </main>
   );
 }
 
